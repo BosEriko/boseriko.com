@@ -1,4 +1,5 @@
 import { CACHE_TTL_SECONDS } from "@/config/cache";
+import { DATA_BASE_URL } from "@/config/data";
 import Template from "@template";
 import Atom from "@atom";
 import Molecule from "@molecule";
@@ -9,7 +10,7 @@ import { faEnvelope, faGlobe } from "@fortawesome/free-solid-svg-icons";
 import { faGithub } from "@fortawesome/free-brands-svg-icons";
 
 const fetchData = async <T,>(name: string): Promise<T> => {
-  const res = await fetch(`https://raw.githubusercontent.com/BosEriko/BosEriko/refs/heads/master/${name}.json`, {
+  const res = await fetch(`${DATA_BASE_URL}/${name}.json`, {
     next: { revalidate: CACHE_TTL_SECONDS },
   });
 

@@ -1,4 +1,5 @@
 import { CACHE_TTL_SECONDS } from "@/config/cache";
+import { DATA_BASE_URL } from "@/config/data";
 import { Fragment } from "react";
 import Atom from "@atom";
 
@@ -10,7 +11,7 @@ type TopicDataItem = {
 };
 
 const fetchCount = async <T,>(): Promise<T> => {
-  const res = await fetch(`https://raw.githubusercontent.com/BosEriko/BosEriko/refs/heads/master/topic-count.json`, {
+  const res = await fetch(`${DATA_BASE_URL}/topic-count.json`, {
     next: { revalidate: CACHE_TTL_SECONDS },
   });
 
@@ -22,7 +23,7 @@ const fetchCount = async <T,>(): Promise<T> => {
 };
 
 const fetchTopics = async <T,>(): Promise<T> => {
-  const res = await fetch("https://raw.githubusercontent.com/BosEriko/BosEriko/refs/heads/master/topics.json", {
+  const res = await fetch(`${DATA_BASE_URL}/topics.json`, {
     next: { revalidate: CACHE_TTL_SECONDS },
   });
 

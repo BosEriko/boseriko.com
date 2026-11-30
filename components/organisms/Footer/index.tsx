@@ -1,4 +1,5 @@
 import { CACHE_TTL_SECONDS } from "@/config/cache";
+import { DATA_BASE_URL } from "@/config/data";
 import Link from "next/link";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faArrowRight } from "@fortawesome/free-solid-svg-icons";
@@ -14,7 +15,7 @@ import {
 } from "@fortawesome/free-brands-svg-icons";
 
 const socialLinksData = await fetch(
-  "https://raw.githubusercontent.com/BosEriko/BosEriko/refs/heads/master/links.json",
+  `${DATA_BASE_URL}/links.json`,
   {
     next: { revalidate: CACHE_TTL_SECONDS },
   },

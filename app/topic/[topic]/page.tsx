@@ -1,4 +1,5 @@
 import { CACHE_TTL_SECONDS } from "@/config/cache";
+import { DATA_BASE_URL } from "@/config/data";
 import Template from "@template";
 import Atom from "@atom";
 import Molecule from "@molecule";
@@ -71,7 +72,7 @@ async function getTopicRepositories(
   }
 }
 
-const TOPICS_URL = "https://raw.githubusercontent.com/BosEriko/BosEriko/refs/heads/master/topics.json";
+const TOPICS_URL = `${DATA_BASE_URL}/topics.json`;
 
 async function getTopics() {
   const res = await fetch(TOPICS_URL, {

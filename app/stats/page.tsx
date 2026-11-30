@@ -1,4 +1,5 @@
 import { CACHE_TTL_SECONDS } from "@/config/cache";
+import { DATA_BASE_URL } from "@/config/data";
 import Template from "@template";
 import ContributionHeatmap from "@/components/organisms/ContributionHeatmap";
 import Link from "next/link";
@@ -32,8 +33,8 @@ type GitHubRepo = {
   topics?: string[];
 };
 
-const TOPIC_COUNT_URL = "https://raw.githubusercontent.com/BosEriko/BosEriko/refs/heads/master/topic-count.json";
-const TOPICS_URL = "https://raw.githubusercontent.com/BosEriko/BosEriko/refs/heads/master/topics.json";
+const TOPIC_COUNT_URL = `${DATA_BASE_URL}/topic-count.json`;
+const TOPICS_URL = `${DATA_BASE_URL}/topics.json`;
 const GITHUB_USER_URL = "https://api.github.com/users/BosEriko";
 
 const dateFormat = new Intl.DateTimeFormat("en-US", {
