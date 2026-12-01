@@ -36,7 +36,8 @@ export default async function DonateMethod({ params }: DonateMethodProps) {
       <Molecule.DonateCard
         qr={qr}
         label="Bos Eriko"
-        className="h-auto w-full max-w-sm shadow-none hover:shadow-none"
+        tilt={false}
+        className="h-auto w-full max-w-sm"
       />
       <Link
         href="/donate"
