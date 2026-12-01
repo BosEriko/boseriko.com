@@ -2,7 +2,7 @@ import { CACHE_TTL_SECONDS } from "@/config/cache";
 import { DATA_BASE_URL } from "@/config/data";
 import Link from "next/link";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faArrowRight } from "@fortawesome/free-solid-svg-icons";
+import { faArrowRight, faHeart } from "@fortawesome/free-solid-svg-icons";
 import {
   faSteam,
   faFacebook,
@@ -71,6 +71,15 @@ const Footer = () => {
                 </a>
               </li>
             ))}
+            <li>
+              <Link
+                href="/donate"
+                aria-label="Donate"
+                className="flex h-10 w-10 items-center justify-center rounded-sm text-muted transition-colors hover:bg-ink hover:text-paper"
+              >
+                <FontAwesomeIcon icon={faHeart} />
+              </Link>
+            </li>
           </ul>
         </div>
         <div className="mt-12 flex justify-between border-t border-line pt-6 font-mono text-xs text-muted">

@@ -4,5 +4,7 @@ import Card from "./Card";
 import Cover from "./Cover";
 import Logo from "./Logo";
 import Window from "./Window";
+import QR from "./QR";
+import Tilt from "./Tilt";
 
-export default { Visibility, Markdown, Card, Cover, Logo, Window };
+export default { Visibility, Markdown, Card, Cover, Logo, Window, QR, Tilt };

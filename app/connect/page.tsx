@@ -1,8 +1,9 @@
 import { CACHE_TTL_SECONDS } from "@/config/cache";
 import { DATA_BASE_URL } from "@/config/data";
+import Link from "next/link";
 import Template from "@template";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faArrowRight } from "@fortawesome/free-solid-svg-icons";
+import { faArrowRight, faHeart } from "@fortawesome/free-solid-svg-icons";
 import {
   faSteam,
   faFacebook,
@@ -81,6 +82,24 @@ export default function Connect() {
               </a>
             </li>
           ))}
+          <li className="border-b border-line">
+            <Link
+              href="/donate"
+              className="group flex items-center gap-5 py-5 transition-[padding] duration-300 hover:pl-3"
+            >
+              <span className="w-6 font-mono text-xs text-muted">
+                {String(socialLinks.length + 1).padStart(2, "0")}
+              </span>
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-sm bg-brand text-ink">
+                <FontAwesomeIcon icon={faHeart} className="text-lg" />
+              </span>
+              <span className="flex-1 font-serif text-3xl">Donate</span>
+              <FontAwesomeIcon
+                icon={faArrowRight}
+                className="text-muted transition-all duration-300 group-hover:-rotate-45 group-hover:text-ink"
+              />
+            </Link>
+          </li>
         </ul>
       </div>
     </Template.Default>
