@@ -9,17 +9,28 @@ interface DonateCardProps {
   label: string;
   className?: string;
   tilt?: boolean;
+  href?: string;
 }
 
-const DonateCard: React.FC<DonateCardProps> = ({ qr, label, className, tilt = true }) => {
+const DonateCard: React.FC<DonateCardProps> = ({ qr, label, className, tilt = true, href }) => {
   const Container = tilt ? Atom.Tilt : "div";
 
   return (
     <Container
-      className={`group flex h-full flex-col rounded-2xl p-6 ${tilt ? "shadow-[0_18px_40px_-24px_rgb(26_23_20/0.5)] hover:shadow-[0_30px_60px_-24px_rgb(26_23_20/0.6)]" : ""} ${className ?? ""}`}
+      className={`group relative flex h-full flex-col rounded-2xl p-6 ${tilt ? "shadow-[0_18px_40px_-24px_rgb(26_23_20/0.5)] hover:shadow-[0_30px_60px_-24px_rgb(26_23_20/0.6)]" : ""} ${className ?? ""}`}
       style={{ backgroundColor: qr.background, color: qr.foreground }}
       data-capture
     >
+      {href && (
+        <a
+          href={href}
+          target="_blank"
+          rel="noopener"
+          aria-label={`Open ${qr.name} QR code`}
+          data-capture-ignore
+          className="absolute inset-0 rounded-[inherit]"
+        />
+      )}
       <div className="flex items-center justify-between">
         <Image
           src={qr.logo}
@@ -62,7 +73,7 @@ const DonateCard: React.FC<DonateCardProps> = ({ qr, label, className, tilt = tr
         </span>
         <Atom.SaveImage
           fileName={`${qr.name.toLowerCase()}-qr.png`}
-          className="inline-flex items-center gap-2 rounded-full group-data-capturing:hidden border border-current px-3 py-1.5 font-mono text-xs uppercase tracking-wider transition-opacity hover:opacity-70"
+          className="relative inline-flex items-center gap-2 rounded-full group-data-capturing:hidden border border-current px-3 py-1.5 font-mono text-xs uppercase tracking-wider transition-opacity hover:opacity-70"
         >
           Save
           <FontAwesomeIcon icon={faArrowDown} className="h-2.5 w-2.5" />

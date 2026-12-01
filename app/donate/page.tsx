@@ -46,6 +46,7 @@ export default function Donate() {
             <Molecule.DonateCard
               qr={qr}
               label={String(index + 1).padStart(2, "0")}
+              href={`/donate/${qr.slug}`}
             />
           </li>
         ))}
