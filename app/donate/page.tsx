@@ -6,6 +6,15 @@ import { faArrowDown } from "@fortawesome/free-solid-svg-icons";
 
 const qrCodes = [
   {
+    name: "Maya",
+    logo: "/donate/maya.svg",
+    background: "#000000",
+    foreground: "#ffffff",
+    whiteLogo: false,
+    value:
+      "00020101021127780012com.p2pqrpay0111PAPHPHM1XXX02089996440304126393538202290515+63-935-38202295204601653036085802PH5915Bos Eriko Reyes6013Tondo, Manila63046F7F",
+  },
+  {
     name: "GCash",
     logo: "/donate/gcash.svg",
     background: "#007cff",
@@ -76,7 +85,7 @@ export default function Donate() {
         {qrCodes.map((qr, index) => (
           <li key={qr.name}>
             <Atom.Tilt
-              className="flex h-full flex-col rounded-2xl p-6 shadow-[0_18px_40px_-24px_rgb(26_23_20/0.5)] hover:shadow-[0_30px_60px_-24px_rgb(26_23_20/0.6)]"
+              className="group flex h-full flex-col rounded-2xl p-6 shadow-[0_18px_40px_-24px_rgb(26_23_20/0.5)] hover:shadow-[0_30px_60px_-24px_rgb(26_23_20/0.6)]"
               style={{ backgroundColor: qr.background, color: qr.foreground }}
               data-capture
             >
@@ -114,9 +123,12 @@ export default function Donate() {
                 <span className="font-mono text-[10px] uppercase tracking-widest opacity-70">
                   QR Ph &middot; Any amount
                 </span>
+                <span className="hidden font-mono text-xs tracking-wider group-data-capturing:inline">
+                  boseriko.com/donate
+                </span>
                 <Atom.SaveImage
                   fileName={`${qr.name.toLowerCase()}-qr.png`}
-                  className="inline-flex items-center gap-2 rounded-full border border-current px-3 py-1.5 font-mono text-xs uppercase tracking-wider transition-opacity hover:opacity-70"
+                  className="inline-flex items-center gap-2 rounded-full group-data-capturing:hidden border border-current px-3 py-1.5 font-mono text-xs uppercase tracking-wider transition-opacity hover:opacity-70"
                 >
                   Save
                   <FontAwesomeIcon icon={faArrowDown} className="text-[10px]" />

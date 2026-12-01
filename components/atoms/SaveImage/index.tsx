@@ -14,11 +14,12 @@ const SaveImage: React.FC<SaveImageProps> = ({ fileName, className, children }) 
     const target = event.currentTarget.closest<HTMLElement>("[data-capture]");
     if (!target) return;
 
+    target.dataset.capturing = "";
     const dataUrl = await toPng(target, {
       pixelRatio: 3,
       style: { transform: "none", margin: "0" },
       filter: (node) => !(node instanceof HTMLElement && "captureIgnore" in node.dataset),
-    });
+    }).finally(() => delete target.dataset.capturing);
 
     const link = document.createElement("a");
     link.href = dataUrl;
