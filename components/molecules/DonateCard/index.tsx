@@ -73,7 +73,7 @@ const DonateCard: React.FC<DonateCardProps> = ({ qr, label, className, tilt = tr
         </span>
         <Atom.SaveImage
           fileName={`${qr.name.toLowerCase()}-qr.png`}
-          className="relative z-20 inline-flex items-center gap-2 rounded-full group-data-capturing:hidden border border-current px-3 py-1.5 font-mono text-xs uppercase tracking-wider transition-opacity hover:opacity-70"
+          className="relative z-20 inline-flex cursor-pointer items-center gap-2 rounded-full group-data-capturing:hidden border border-current px-3 py-1.5 font-mono text-xs uppercase tracking-wider transition-opacity hover:opacity-70"
         >
           Save
           <FontAwesomeIcon icon={faArrowDown} className="h-2.5 w-2.5" />
