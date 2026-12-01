@@ -28,7 +28,7 @@ const DonateCard: React.FC<DonateCardProps> = ({ qr, label, className, tilt = tr
           rel="noopener"
           aria-label={`Open ${qr.name} QR code`}
           data-capture-ignore
-          className="absolute inset-0 rounded-[inherit]"
+          className="absolute inset-0 z-10 rounded-[inherit]"
         />
       )}
       <div className="flex items-center justify-between">
@@ -73,7 +73,7 @@ const DonateCard: React.FC<DonateCardProps> = ({ qr, label, className, tilt = tr
         </span>
         <Atom.SaveImage
           fileName={`${qr.name.toLowerCase()}-qr.png`}
-          className="relative inline-flex items-center gap-2 rounded-full group-data-capturing:hidden border border-current px-3 py-1.5 font-mono text-xs uppercase tracking-wider transition-opacity hover:opacity-70"
+          className="relative z-20 inline-flex items-center gap-2 rounded-full group-data-capturing:hidden border border-current px-3 py-1.5 font-mono text-xs uppercase tracking-wider transition-opacity hover:opacity-70"
         >
           Save
           <FontAwesomeIcon icon={faArrowDown} className="h-2.5 w-2.5" />
