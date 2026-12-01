@@ -116,8 +116,11 @@ export default function Donate() {
                   unoptimized
                   className={`h-8 w-auto ${qr.whiteLogo ? "brightness-0 invert" : ""}`}
                 />
-                <span className="font-mono text-xs opacity-70">
+                <span className="font-mono text-xs opacity-70 group-data-capturing:hidden">
                   {String(index + 1).padStart(2, "0")}
+                </span>
+                <span className="hidden font-mono text-xs opacity-70 group-data-capturing:inline">
+                  Bos Eriko
                 </span>
               </div>
 
