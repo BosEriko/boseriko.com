@@ -9,7 +9,11 @@ const nextConfig: NextConfig = {
   serverExternalPackages: ["@sparticuz/chromium", "puppeteer-core"],
   outputFileTracingIncludes: {
     "/resume/pdf": ["./node_modules/@sparticuz/chromium/bin/**"],
+    "/donate/*/png": ["./node_modules/@sparticuz/chromium/bin/**"],
   },
+  rewrites: async () => [
+    { source: "/donate/:method.png", destination: "/donate/:method/png" },
+  ],
   images: {
     minimumCacheTTL: CACHE_TTL_SECONDS,
     remotePatterns: [

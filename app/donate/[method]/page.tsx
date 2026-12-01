@@ -38,6 +38,7 @@ export default async function DonateMethod({ params }: DonateMethodProps) {
         label="Bos Eriko"
         tilt={false}
         fullBleed
+        href={`/donate/${qr.slug}.png`}
         className="h-auto w-full max-w-sm shadow-[0_18px_40px_-24px_rgb(26_23_20/0.5)] compact:shadow-none"
       />
       <Link

@@ -1,24 +1,9 @@
 import { CACHE_TTL_SECONDS } from "@/config/cache";
-import chromium from "@sparticuz/chromium";
-import puppeteer from "puppeteer-core";
+import { launchBrowser } from "@/lib/browser";
 
 export const maxDuration = 60;
 
 const PDF_FILENAME = "Bos-Eriko-Reyes-Resume.pdf";
-
-const launchBrowser = async () => {
-  const localExecutablePath = process.env.CHROME_EXECUTABLE_PATH;
-
-  if (localExecutablePath) {
-    return puppeteer.launch({ executablePath: localExecutablePath, headless: true });
-  }
-
-  return puppeteer.launch({
-    args: await puppeteer.defaultArgs({ args: chromium.args, headless: "shell" }),
-    executablePath: await chromium.executablePath(),
-    headless: "shell",
-  });
-};
 
 export async function GET(request: Request) {
   const resumeUrl = new URL("/resume", request.url);
