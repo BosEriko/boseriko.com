@@ -30,15 +30,15 @@ export default async function DonateMethod({ params }: DonateMethodProps) {
 
   return (
     <main
-      className="flex min-h-dvh flex-col items-center justify-center gap-6 overflow-hidden px-4 py-8"
-      style={{ backgroundColor: qr.background, color: qr.foreground }}
+      className="flex min-h-dvh flex-col items-center justify-center gap-6 overflow-hidden px-4 py-8 compact:bg-(--qr-background) compact:text-(--qr-foreground)"
+      style={{ "--qr-background": qr.background, "--qr-foreground": qr.foreground } as React.CSSProperties}
     >
       <Molecule.DonateCard
         qr={qr}
         label="Bos Eriko"
         tilt={false}
         fullBleed
-        className="h-auto w-full max-w-sm"
+        className="h-auto w-full max-w-sm shadow-[0_18px_40px_-24px_rgb(26_23_20/0.5)] compact:shadow-none"
       />
       <Link
         href="/donate"

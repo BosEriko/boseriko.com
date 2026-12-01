@@ -26,7 +26,7 @@ const DonateCard: React.FC<DonateCardProps> = ({ qr, label, className, tilt = tr
     >
       <div
         aria-hidden="true"
-        className={`pointer-events-none absolute inset-0 rounded-[inherit] ${fullBleed ? "group-data-capturing:overflow-hidden" : "overflow-hidden"}`}
+        className={`pointer-events-none absolute inset-0 rounded-[inherit] overflow-hidden ${fullBleed ? "compact:[:not([data-capturing])>&]:overflow-visible" : ""}`}
       >
         <div className="absolute -inset-1/2 flex -rotate-30 select-none flex-col items-center justify-center font-pixel text-base uppercase leading-[1.5] tracking-[0.5em] opacity-[0.1]">
           {Array.from({ length: rows }, (_, index) => (

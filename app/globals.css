@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant compact (@media (max-width: 26rem) or (max-height: 38rem));
+
 @theme {
   --color-paper: #f6f1e7;
   --color-paper-deep: #ede5d6;
