@@ -95,7 +95,19 @@ export default function Donate() {
               </div>
 
               <div className="mt-6 rounded-xl bg-white p-5">
-                <Atom.QR value={qr.value} logo={<Atom.Logo className="h-auto w-full" />} />
+                <Atom.QR
+                  value={qr.value}
+                  logo={
+                    <Image
+                      src="/icon.svg"
+                      alt=""
+                      width={16}
+                      height={16}
+                      unoptimized
+                      className="h-auto w-full"
+                    />
+                  }
+                />
               </div>
 
               <div className="mt-5 flex items-center justify-between">
