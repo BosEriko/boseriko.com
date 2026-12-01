@@ -30,18 +30,19 @@ export default async function DonateMethod({ params }: DonateMethodProps) {
 
   return (
     <main
-      className="flex min-h-dvh flex-col items-center justify-center gap-6 px-4 py-8"
+      className="flex min-h-dvh flex-col items-center justify-center gap-6 overflow-hidden px-4 py-8"
       style={{ backgroundColor: qr.background, color: qr.foreground }}
     >
       <Molecule.DonateCard
         qr={qr}
         label="Bos Eriko"
         tilt={false}
+        fullBleed
         className="h-auto w-full max-w-sm"
       />
       <Link
         href="/donate"
-        className="font-mono text-xs uppercase tracking-widest opacity-70 transition-opacity hover:opacity-100"
+        className="relative font-mono text-xs uppercase tracking-widest opacity-70 transition-opacity hover:opacity-100"
       >
         All payment methods
       </Link>

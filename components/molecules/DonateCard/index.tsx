@@ -10,10 +10,13 @@ interface DonateCardProps {
   className?: string;
   tilt?: boolean;
   href?: string;
+  fullBleed?: boolean;
 }
 
-const DonateCard: React.FC<DonateCardProps> = ({ qr, label, className, tilt = true, href }) => {
+const DonateCard: React.FC<DonateCardProps> = ({ qr, label, className, tilt = true, href, fullBleed = false }) => {
   const Container = tilt ? Atom.Tilt : "div";
+  const rows = fullBleed ? 160 : 50;
+  const repeats = fullBleed ? 40 : 14;
 
   return (
     <Container
@@ -21,6 +24,18 @@ const DonateCard: React.FC<DonateCardProps> = ({ qr, label, className, tilt = tr
       style={{ backgroundColor: qr.background, color: qr.foreground }}
       data-capture
     >
+      <div
+        aria-hidden="true"
+        className={`pointer-events-none absolute inset-0 rounded-[inherit] ${fullBleed ? "group-data-capturing:overflow-hidden" : "overflow-hidden"}`}
+      >
+        <div className="absolute -inset-1/2 flex -rotate-30 select-none flex-col items-center justify-center font-pixel text-base uppercase leading-[1.5] tracking-[0.5em] opacity-[0.1]">
+          {Array.from({ length: rows }, (_, index) => (
+            <span key={index} className="whitespace-nowrap">
+              {("boseriko".slice(index % 8) + "boseriko".slice(0, index % 8)).repeat(repeats)}
+            </span>
+          ))}
+        </div>
+      </div>
       {href && (
         <a
           href={href}
@@ -31,7 +46,7 @@ const DonateCard: React.FC<DonateCardProps> = ({ qr, label, className, tilt = tr
           className="absolute inset-0 z-10 rounded-[inherit]"
         />
       )}
-      <div className="flex items-center justify-between">
+      <div className="relative flex items-center justify-between">
         <Image
           src={qr.logo}
           alt={qr.name}
@@ -48,23 +63,23 @@ const DonateCard: React.FC<DonateCardProps> = ({ qr, label, className, tilt = tr
         </span>
       </div>
 
-      <div className="mt-6 rounded-xl bg-white p-5">
+      <div className="relative mt-6 rounded-xl bg-white p-5">
         <Atom.QR
           value={qr.value}
           logo={
             <Image
-              src="/icon.svg"
+              src="https://avatars.githubusercontent.com/BosEriko"
               alt=""
-              width={16}
-              height={16}
+              width={96}
+              height={96}
               unoptimized
-              className="h-auto w-full"
+              className="aspect-square h-auto w-full rounded-sm object-cover"
             />
           }
         />
       </div>
 
-      <div className="mt-5 flex items-center justify-between">
+      <div className="relative mt-5 flex items-center justify-between">
         <span className="font-mono text-[10px] uppercase tracking-widest opacity-70">
           QR Ph
         </span>
