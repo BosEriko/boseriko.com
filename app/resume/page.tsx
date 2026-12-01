@@ -242,7 +242,7 @@ export default async function Resume() {
     ...sectionRows("Experience", visible(experience), (entry) => (
       <ExperienceEntry entry={entry} />
     )),
-    ...sectionRows("Personal Projects", projects.items as Project[], (project) => (
+    ...sectionRows("Personal Projects", (projects.items ?? []) as Project[], (project) => (
       <ProjectEntry project={project} />
     )),
     ...sectionRows("Awards & Mentions", visible(awards), (entry) => (
