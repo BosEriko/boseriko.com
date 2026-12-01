@@ -1,9 +1,9 @@
-import Image from "next/image";
+import { ReactNode } from "react";
 import QRCode from "qrcode";
 
 interface QRProps {
   value: string;
-  logo?: string;
+  logo?: ReactNode;
   className?: string;
 }
 
@@ -19,8 +19,8 @@ const QR = async ({ value, logo, className }: QRProps) => {
       <div dangerouslySetInnerHTML={{ __html: svg }} />
       {logo && (
         <span className="absolute inset-0 flex items-center justify-center">
-          <span className="flex w-[24%] items-center justify-center rounded-md bg-white p-[2%]">
-            <Image src={logo} alt="" width={134} height={115} unoptimized className="h-auto w-full" />
+          <span className="flex w-[22%] items-center justify-center rounded-md bg-white p-[2%]">
+            {logo}
           </span>
         </span>
       )}

@@ -99,7 +99,7 @@ export default async function Donate() {
               </div>
 
               <div className="mt-6 rounded-xl bg-white p-5">
-                <Atom.QR value={qr.value} logo="/donate/instapay.png" />
+                <Atom.QR value={qr.value} logo={<Atom.Logo className="h-auto w-full" />} />
               </div>
 
               <div className="mt-5 flex items-center justify-between">
