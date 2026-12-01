@@ -1,5 +1,4 @@
 import Image from "next/image";
-import QRCode from "qrcode";
 import Template from "@template";
 import Atom from "@atom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
@@ -41,11 +40,7 @@ const steps = [
   "Scan a code and enter any amount",
 ];
 
-export default async function Donate() {
-  const downloads = await Promise.all(
-    qrCodes.map((qr) => QRCode.toDataURL(qr.value, { width: 1024, margin: 4 })),
-  );
-
+export default function Donate() {
   return (
     <Template.Default>
       <header className="grid gap-8 border-b border-line pb-12 lg:grid-cols-[1.4fr_1fr] lg:items-end lg:gap-20">
@@ -83,6 +78,7 @@ export default async function Donate() {
             <Atom.Tilt
               className="flex h-full flex-col rounded-2xl p-6 shadow-[0_18px_40px_-24px_rgb(26_23_20/0.5)] hover:shadow-[0_30px_60px_-24px_rgb(26_23_20/0.6)]"
               style={{ backgroundColor: qr.background, color: qr.foreground }}
+              data-capture
             >
               <div className="flex items-center justify-between">
                 <Image
@@ -106,14 +102,13 @@ export default async function Donate() {
                 <span className="font-mono text-[10px] uppercase tracking-widest opacity-70">
                   QR Ph &middot; Any amount
                 </span>
-                <a
-                  href={downloads[index]}
-                  download={`${qr.name.toLowerCase()}-qr.png`}
+                <Atom.SaveImage
+                  fileName={`${qr.name.toLowerCase()}-qr.png`}
                   className="inline-flex items-center gap-2 rounded-full border border-current px-3 py-1.5 font-mono text-xs uppercase tracking-wider transition-opacity hover:opacity-70"
                 >
                   Save
                   <FontAwesomeIcon icon={faArrowDown} className="text-[10px]" />
-                </a>
+                </Atom.SaveImage>
               </div>
             </Atom.Tilt>
           </li>

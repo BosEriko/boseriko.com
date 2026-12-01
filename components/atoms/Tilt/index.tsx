@@ -1,16 +1,12 @@
 "use client";
 
-import { CSSProperties, MouseEvent, ReactNode, useRef } from "react";
+import { HTMLAttributes, MouseEvent, useRef } from "react";
 
-interface TiltProps {
-  className?: string;
-  style?: CSSProperties;
-  children: ReactNode;
-}
+type TiltProps = HTMLAttributes<HTMLDivElement> & { [key: `data-${string}`]: boolean | string };
 
 const MAX_TILT = 12;
 
-const Tilt: React.FC<TiltProps> = ({ className, style, children }) => {
+const Tilt: React.FC<TiltProps> = ({ className, children, ...rest }) => {
   const ref = useRef<HTMLDivElement>(null);
 
   const handleMove = (event: MouseEvent<HTMLDivElement>) => {
@@ -37,15 +33,16 @@ const Tilt: React.FC<TiltProps> = ({ className, style, children }) => {
 
   return (
     <div
+      {...rest}
       ref={ref}
       onMouseMove={handleMove}
       onMouseLeave={handleLeave}
       className={`relative transition-transform duration-200 ease-out will-change-transform [transform-style:preserve-3d] ${className ?? ""}`}
-      style={style}
     >
       {children}
       <span
         aria-hidden="true"
+        data-capture-ignore
         className="pointer-events-none absolute inset-0 rounded-[inherit] transition-opacity duration-300"
         style={{
           opacity: "var(--glare-opacity, 0)",

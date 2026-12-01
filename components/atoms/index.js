@@ -6,5 +6,6 @@ import Logo from "./Logo";
 import Window from "./Window";
 import QR from "./QR";
 import Tilt from "./Tilt";
+import SaveImage from "./SaveImage";
 
-export default { Visibility, Markdown, Card, Cover, Logo, Window, QR, Tilt };
+export default { Visibility, Markdown, Card, Cover, Logo, Window, QR, Tilt, SaveImage };
