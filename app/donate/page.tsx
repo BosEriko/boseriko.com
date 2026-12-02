@@ -60,16 +60,15 @@ export default function Donate() {
               style={{ backgroundColor: card.background }}
             />
           ))}
-          <Molecule.DonateCard qr={donatePageQRCode} label="Share" href="/donate/share" />
+          <Molecule.DonateCard qr={donatePageQRCode} href="/donate/share" />
         </div>
       </header>
 
       <ul className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-        {qrCodes.map((qr, index) => (
+        {qrCodes.map((qr) => (
           <li key={qr.name}>
             <Molecule.DonateCard
               qr={qr}
-              label={String(index + 1).padStart(2, "0")}
               href={`/donate/${qr.slug}`}
             />
           </li>

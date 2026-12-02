@@ -7,7 +7,6 @@ export interface QRCode {
   whiteLogo: boolean;
   value: string;
   caption?: string;
-  displayUrl?: string;
 }
 
 export const donatePageQRCode: QRCode = {
@@ -19,7 +18,6 @@ export const donatePageQRCode: QRCode = {
   whiteLogo: false,
   value: "https://boseriko.com/donate",
   caption: "Scan to donate",
-  displayUrl: "boseriko.com/donate",
 };
 
 export const qrCodes: QRCode[] = [

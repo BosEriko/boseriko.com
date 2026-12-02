@@ -6,14 +6,13 @@ import type { QRCode } from "@/config/donate";
 
 interface DonateCardProps {
   qr: QRCode;
-  label: string;
   className?: string;
   tilt?: boolean;
   href?: string;
   fullBleed?: boolean;
 }
 
-const DonateCard: React.FC<DonateCardProps> = ({ qr, label, className, tilt = true, href, fullBleed = false }) => {
+const DonateCard: React.FC<DonateCardProps> = ({ qr, className, tilt = true, href, fullBleed = false }) => {
   const Container = tilt ? Atom.Tilt : "div";
   const rows = fullBleed ? 160 : 50;
   const repeats = fullBleed ? 40 : 14;
@@ -56,11 +55,8 @@ const DonateCard: React.FC<DonateCardProps> = ({ qr, label, className, tilt = tr
           unoptimized
           className={`h-8 w-auto ${qr.whiteLogo ? "brightness-0 invert" : ""}`}
         />
-        <span className="font-mono text-xs opacity-70 group-data-capturing:hidden">
-          {label}
-        </span>
-        <span className="hidden font-mono text-xs opacity-70 group-data-capturing:inline">
-          Bos Eriko
+        <span className="font-mono text-xs opacity-70">
+          {qr.name}
         </span>
       </div>
 
@@ -82,10 +78,10 @@ const DonateCard: React.FC<DonateCardProps> = ({ qr, label, className, tilt = tr
 
       <div className="relative mt-5 flex items-center justify-between">
         <span className="font-mono text-[10px] uppercase tracking-widest opacity-70">
-          {qr.caption ?? qr.name}
+          {qr.caption ?? "QR Ph"}
         </span>
         <span className="hidden font-mono text-xs tracking-wider group-data-capturing:inline">
-          {qr.displayUrl ?? `boseriko.com${path}`}
+          boseriko.com/donate
         </span>
         <a
           href={`${path}.png`}

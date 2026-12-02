@@ -35,7 +35,6 @@ export default async function DonateMethod({ params }: DonateMethodProps) {
     >
       <Molecule.DonateCard
         qr={qr}
-        label="Bos Eriko"
         tilt={false}
         fullBleed
         href={`/donate/${qr.slug}.png`}
