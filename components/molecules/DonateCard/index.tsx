@@ -17,6 +17,7 @@ const DonateCard: React.FC<DonateCardProps> = ({ qr, label, className, tilt = tr
   const Container = tilt ? Atom.Tilt : "div";
   const rows = fullBleed ? 160 : 50;
   const repeats = fullBleed ? 40 : 14;
+  const path = `/donate/${qr.slug}`;
 
   return (
     <Container
@@ -81,13 +82,13 @@ const DonateCard: React.FC<DonateCardProps> = ({ qr, label, className, tilt = tr
 
       <div className="relative mt-5 flex items-center justify-between">
         <span className="font-mono text-[10px] uppercase tracking-widest opacity-70">
-          QR Ph
+          {qr.caption ?? "QR Ph"}
         </span>
         <span className="hidden font-mono text-xs tracking-wider group-data-capturing:inline">
-          boseriko.com/donate/{qr.slug}
+          {qr.displayUrl ?? `boseriko.com${path}`}
         </span>
         <a
-          href={`/donate/${qr.slug}.png`}
+          href={`${path}.png`}
           download={`${qr.slug}-qr.png`}
           data-capture-ignore
           className="relative z-20 inline-flex cursor-pointer items-center gap-2 rounded-full group-data-capturing:hidden border border-current px-3 py-1.5 font-mono text-xs uppercase tracking-wider transition-opacity hover:opacity-70"

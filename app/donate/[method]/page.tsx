@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Molecule from "@molecule";
-import { qrCodes } from "@/config/donate";
+import { allQRCodes } from "@/config/donate";
 
 interface DonateMethodProps {
   params: Promise<{ method: string }>;
@@ -11,20 +11,20 @@ interface DonateMethodProps {
 export const dynamicParams = false;
 
 export const generateStaticParams = () =>
-  qrCodes.map((qr) => ({ method: qr.slug }));
+  allQRCodes.map((qr) => ({ method: qr.slug }));
 
 export const generateMetadata = async ({
   params,
 }: DonateMethodProps): Promise<Metadata> => {
   const { method } = await params;
-  const qr = qrCodes.find((code) => code.slug === method);
+  const qr = allQRCodes.find((code) => code.slug === method);
 
   return { title: qr ? `Donate via ${qr.name} — boseriko.com` : undefined };
 };
 
 export default async function DonateMethod({ params }: DonateMethodProps) {
   const { method } = await params;
-  const qr = qrCodes.find((code) => code.slug === method);
+  const qr = allQRCodes.find((code) => code.slug === method);
 
   if (!qr) notFound();
 

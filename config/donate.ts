@@ -6,7 +6,21 @@ export interface QRCode {
   foreground: string;
   whiteLogo: boolean;
   value: string;
+  caption?: string;
+  displayUrl?: string;
 }
+
+export const donatePageQRCode: QRCode = {
+  slug: "share",
+  name: "Bos Eriko",
+  logo: "/icon.svg",
+  background: "#1a1714",
+  foreground: "#f6f1e7",
+  whiteLogo: false,
+  value: "https://boseriko.com/donate",
+  caption: "Scan to donate",
+  displayUrl: "boseriko.com/donate",
+};
 
 export const qrCodes: QRCode[] = [
   {
@@ -70,3 +84,5 @@ export const qrCodes: QRCode[] = [
       "00020101021127590012com.p2pqrpay0111BNORPHMMXXX02089996440304120015709020015204601653036085802PH5903Bos6011Makati City6304B679",
   },
 ];
+
+export const allQRCodes: QRCode[] = [...qrCodes, donatePageQRCode];

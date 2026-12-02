@@ -12,6 +12,7 @@ const nextConfig: NextConfig = {
     "/donate/*/png": ["./node_modules/@sparticuz/chromium/bin/**"],
   },
   rewrites: async () => [
+    { source: "/donate.png", destination: "/donate/share/png" },
     { source: "/donate/:method.png", destination: "/donate/:method/png" },
   ],
   images: {
