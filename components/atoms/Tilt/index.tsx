@@ -18,9 +18,6 @@ const Tilt: React.FC<TiltProps> = ({ className, children, ...rest }) => {
     const y = (event.clientY - rect.top) / rect.height;
 
     element.style.transform = `perspective(900px) rotateX(${(0.5 - y) * MAX_TILT}deg) rotateY(${(x - 0.5) * MAX_TILT}deg) scale(1.03)`;
-    element.style.setProperty("--glare-x", `${x * 100}%`);
-    element.style.setProperty("--glare-y", `${y * 100}%`);
-    element.style.setProperty("--glare-opacity", "1");
   };
 
   const handleLeave = () => {
@@ -28,7 +25,6 @@ const Tilt: React.FC<TiltProps> = ({ className, children, ...rest }) => {
     if (!element) return;
 
     element.style.transform = "";
-    element.style.setProperty("--glare-opacity", "0");
   };
 
   return (
@@ -40,16 +36,6 @@ const Tilt: React.FC<TiltProps> = ({ className, children, ...rest }) => {
       className={`relative transition-transform duration-200 ease-out will-change-transform [transform-style:preserve-3d] ${className ?? ""}`}
     >
       {children}
-      <span
-        aria-hidden="true"
-        data-capture-ignore
-        className="pointer-events-none absolute inset-0 rounded-[inherit] transition-opacity duration-300"
-        style={{
-          opacity: "var(--glare-opacity, 0)",
-          background:
-            "radial-gradient(circle at var(--glare-x, 50%) var(--glare-y, 50%), rgb(255 255 255 / 0.35), transparent 55%)",
-        }}
-      />
     </div>
   );
 };
