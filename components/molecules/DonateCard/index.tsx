@@ -82,7 +82,7 @@ const DonateCard: React.FC<DonateCardProps> = ({ qr, label, className, tilt = tr
 
       <div className="relative mt-5 flex items-center justify-between">
         <span className="font-mono text-[10px] uppercase tracking-widest opacity-70">
-          {qr.caption ?? "QR Ph"}
+          {qr.caption ?? qr.name}
         </span>
         <span className="hidden font-mono text-xs tracking-wider group-data-capturing:inline">
           {qr.displayUrl ?? `boseriko.com${path}`}
