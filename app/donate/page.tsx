@@ -28,7 +28,7 @@ export default function Donate() {
             Support
           </p>
           <h1 className="mt-4 font-serif text-6xl leading-none md:text-7xl">
-            Buy me a <em className="text-brand-deep">coffee</em>
+            Buy me some <em className="text-brand-deep">food</em>
           </h1>
           <p className="mt-5 max-w-xl text-lg text-ink-soft">
             If something I made helped you out, a little tip keeps the lights on
