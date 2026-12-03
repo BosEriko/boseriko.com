@@ -10,11 +10,11 @@ const steps = [
 
 const stackedCards = [
   {
-    background: qrCodes[1].background,
+    background: qrCodes[2].background,
     className: "-rotate-6 -translate-x-3 translate-y-2 group-hover/stack:-rotate-12 group-hover/stack:-translate-x-6",
   },
   {
-    background: qrCodes[3].background,
+    background: qrCodes[4].background,
     className: "rotate-3 translate-x-2 translate-y-1 group-hover/stack:rotate-6 group-hover/stack:translate-x-5",
   },
 ];

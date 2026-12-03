@@ -22,6 +22,16 @@ export const donatePageQRCode: QRCode = {
 
 export const qrCodes: QRCode[] = [
   {
+    slug: "paypal",
+    name: "PayPal",
+    logo: "/donate/paypal.svg",
+    background: "#003087",
+    foreground: "#ffffff",
+    whiteLogo: true,
+    value: "https://www.paypal.com/paypalme/boseriko",
+    caption: "PayPal.me",
+  },
+  {
     slug: "maya",
     name: "Maya",
     logo: "/donate/maya.svg",
