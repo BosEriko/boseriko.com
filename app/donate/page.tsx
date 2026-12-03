@@ -50,13 +50,13 @@ export default function Donate() {
           </ol>
         </div>
 
-        <div className="group/stack relative w-full max-w-64 lg:justify-self-end">
+        <div className="group/stack relative mx-auto w-full sm:max-w-64 lg:mx-0 lg:justify-self-end">
           {stackedCards.map((card) => (
             <div
               key={card.background}
               aria-hidden="true"
               data-capture-ignore
-              className={`absolute inset-0 rounded-2xl shadow-[0_18px_40px_-24px_rgb(26_23_20/0.5)] transition-transform duration-300 ease-out ${card.className}`}
+              className={`absolute inset-0 hidden rounded-2xl shadow-[0_18px_40px_-24px_rgb(26_23_20/0.5)] sm:block transition-transform duration-300 ease-out ${card.className}`}
               style={{ backgroundColor: card.background }}
             />
           ))}
